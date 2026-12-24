@@ -1,0 +1,20 @@
+workflows:
+  workspace-ios:
+    name: Compilar Workspace Movil IPA
+    instance_type: mac_mini_m2
+    max_build_duration: 30
+
+    environment:
+      xcode: latest
+
+    scripts:
+      - name: Instalar XcodeGen
+        script: |
+          command -v xcodegen || brew install xcodegen
+
+      - name: Generar IPA
+        script: |
+          bash scripts/build.sh
+
+    artifacts:
+      - dist/*.ipa

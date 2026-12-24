@@ -1,0 +1,6 @@
+Vendor/
+dist/
+*.xcodeproj/
+.DS_Store
+*.gguf
+*.ipa
